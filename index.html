@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="IIIT Bhopal library book issue, return, inventory, and fine tracker.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='14' fill='%2308785f'/%3E%3Cpath d='M8 13c6-2 11-1 16 3v21c-5-4-10-5-16-3zm32 0c-6-2-11-1-16 3v21c5-4 10-5 16-3z' fill='white'/%3E%3C/svg%3E">
+  <title>Campus Library Tracker</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101820;--panel:#18232d;--panel2:#202e39;--text:#edf3f6;--muted:#a5b3bd;--line:#31424f;--accent:#8be0c3;--accent-ink:#09251c;--danger:#ff9c9c;--warn:#ffd38b;--shadow:0 12px 35px #0003}
+    [data-theme="light"]{color-scheme:light;--bg:#f3f6f7;--panel:#fff;--panel2:#f5f8f8;--text:#182630;--muted:#60717c;--line:#dce4e7;--accent:#11785a;--accent-ink:#fff;--danger:#b42332;--warn:#875300;--shadow:0 12px 35px #162a3210}
+    @media(prefers-color-scheme:light){:root:not([data-theme]){color-scheme:light;--bg:#f3f6f7;--panel:#fff;--panel2:#f5f8f8;--text:#182630;--muted:#60717c;--line:#dce4e7;--accent:#11785a;--accent-ink:#fff;--danger:#b42332;--warn:#875300;--shadow:0 12px 35px #162a3210}}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}button{cursor:pointer} .shell{max-width:1180px;margin:auto;padding:32px 22px 60px}
+    header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:26px}.eyebrow{margin:0 0 6px;color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}h1{font-size:clamp(1.8rem,4vw,2.65rem);line-height:1.12;margin:0;letter-spacing:-.04em}.subtitle{color:var(--muted);margin:9px 0 0}.header-actions{display:flex;gap:10px;align-items:center}.icon-button,.quiet-button{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:9px 12px}.status{font-size:.78rem;color:var(--muted);margin-top:9px}.status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:7px}.status.offline:before{background:var(--danger)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:22px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat-label{font-size:.78rem;color:var(--muted);font-weight:650}.stat-value{display:block;font-size:1.9rem;font-weight:760;letter-spacing:-.04em;margin-top:4px}.stat-note{font-size:.75rem;color:var(--muted)}
+    .forms{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}.panel{padding:20px}.panel h2{font-size:1.05rem;margin:0}.panel-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:16px}.hint{font-size:.78rem;color:var(--muted);margin:4px 0 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:1/-1}label{font-size:.78rem;color:var(--muted);font-weight:650}input{min-width:0;width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);outline:none}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}input::placeholder{color:var(--muted);opacity:.7}.primary{border:0;border-radius:9px;padding:10px 14px;font-weight:750;background:var(--accent);color:var(--accent-ink)}.form-actions{display:flex;align-items:center;gap:11px;margin-top:13px}.message{font-size:.8rem;color:var(--muted)}.message.error{color:var(--danger)}
+    .table-panel{padding:0;overflow:hidden}.table-toolbar{padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line)}.toolbar-title{min-width:150px}.toolbar-controls{display:flex;gap:9px;align-items:center;justify-content:flex-end;flex:1}.search{max-width:285px}.select{padding:9px 10px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:9px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:820px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:var(--panel2);font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}td{font-size:.86rem}tbody tr:last-child td{border-bottom:0}.subcell{display:block;color:var(--muted);font-size:.75rem}.badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.72rem;font-weight:750;background:var(--panel2);color:var(--muted)}.badge.overdue{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,var(--panel))}.badge.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}.return-button{border:1px solid var(--line);background:var(--panel);color:var(--text);padding:6px 9px;border-radius:8px;font-size:.78rem}.return-button:hover,.quiet-button:hover,.icon-button:hover{border-color:var(--accent)}.empty{text-align:center;padding:35px 15px;color:var(--muted)}.table-foot{padding:12px 20px;border-top:1px solid var(--line);font-size:.76rem;color:var(--muted)}footer{color:var(--muted);font-size:.76rem;margin-top:17px;text-align:center}footer a{color:var(--accent);text-decoration:none}footer a:hover{text-decoration:underline}
+    @media(max-width:760px){.shell{padding:22px 14px 40px}.stats{grid-template-columns:repeat(2,1fr)}.forms{grid-template-columns:1fr}.table-toolbar{align-items:flex-start;flex-direction:column}.toolbar-controls{width:100%;justify-content:flex-start;flex-wrap:wrap}.search{max-width:none;flex:1;min-width:170px}}
+    @media(max-width:430px){header{gap:10px}.header-actions{flex-direction:column-reverse;align-items:flex-end}.subtitle{font-size:.86rem}.stat{padding:13px}.stat-value{font-size:1.6rem}.fields{grid-template-columns:1fr}.field.wide{grid-column:auto}.panel{padding:16px}}
+    /* Refined visual layer */
+    body{background:radial-gradient(ellipse at 12% 0%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 34rem),var(--bg);letter-spacing:.005em}
+    .shell{max-width:1240px;padding-top:30px}
+    header{align-items:center;margin-bottom:27px}
+    .brand-lockup{display:flex;align-items:center;gap:16px}
+    .brand-logo{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#28b992,#08785f);box-shadow:0 9px 24px #08785f40;color:#fff}
+    .brand-logo svg{width:36px;height:36px}
+    .brand-copy .eyebrow{margin-bottom:3px;font-size:.68rem;letter-spacing:.13em}
+    .student-credit{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content;max-width:100%;margin-top:13px;padding:15px 18px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 19%,var(--panel)),color-mix(in srgb,var(--accent) 8%,var(--panel)));box-shadow:var(--shadow)}
+    .student-credit span{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:.88rem;letter-spacing:.015em}
+    .student-credit strong{color:var(--text);font-family:Georgia,'Times New Roman',serif;font-size:1rem;font-weight:700;letter-spacing:.02em}
+    h1{font-size:clamp(1.8rem,3.7vw,2.35rem);letter-spacing:-.055em}
+    .subtitle{margin-top:13px;color:var(--muted);font-size:.96rem}
+    .status{display:inline-flex;align-items:center;padding:5px 10px;margin:10px 7px 0 0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;font-size:.73rem}
+    .status:before{width:7px;height:7px;flex:0 0 7px}
+    .status.offline{color:var(--warn)}
+    .icon-button,.quiet-button,.primary,.return-button{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+    .icon-button{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:14px;font-size:.82rem;font-weight:700;box-shadow:0 4px 12px #0000000b}
+    .icon-button svg{width:20px;height:20px;display:block}
+    .icon-button:hover,.quiet-button:hover{transform:translateY(-1px);box-shadow:0 7px 18px #00000012}
+    .stats{gap:15px;margin:24px 0 17px}
+    .stat{position:relative;overflow:hidden;padding:20px 21px;border-radius:18px;transition:transform .18s ease,border-color .18s ease}
+    .stat:before{content:"";position:absolute;top:0;left:20px;right:20px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--accent),transparent)}
+    .stat:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+    .stat-label{font-size:.76rem;letter-spacing:.035em;text-transform:uppercase}
+    .stat-value{font-size:2.15rem;margin-top:7px;line-height:1.1}
+    .stat-note{display:block;margin-top:6px}
+    .forms{gap:16px;margin-bottom:17px}
+    .panel,.stat{border-radius:19px}
+    .panel{padding:22px}
+    .panel h2{font-size:1.07rem;letter-spacing:-.018em}
+    .panel-head{margin-bottom:18px}
+    .hint{font-size:.79rem}
+    input,.select{border-radius:11px;min-height:43px}
+    .primary{border-radius:11px;padding:10px 16px;box-shadow:0 5px 13px color-mix(in srgb,var(--accent) 21%,transparent);font-size:.84rem}
+    .primary:hover{transform:translateY(-1px);box-shadow:0 8px 19px color-mix(in srgb,var(--accent) 27%,transparent)}
+    .table-panel{padding:0}
+    .table-toolbar{padding:19px 22px}
+    .toolbar-controls{gap:8px}
+    .quiet-button,.select{border-radius:11px;font-size:.81rem}
+    .search{max-width:300px}
+    table{border-spacing:0}
+    th{padding-top:13px;padding-bottom:13px;font-size:.68rem}
+    td{padding-top:13px;padding-bottom:13px}
+    tbody tr{transition:background .12s ease}
+    tbody tr:hover{background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+    .badge{padding:4px 9px}
+    .return-button{border-radius:9px;font-weight:700}
+    .return-button:hover{transform:translateY(-1px);background:var(--panel2)}
+    footer{padding-top:5px}
+    @media(max-width:760px){.shell{padding-top:22px}.brand-logo{width:51px;height:51px;flex-basis:51px;border-radius:16px}.brand-logo svg{width:32px;height:32px}.table-toolbar{padding:17px}.toolbar-controls{gap:8px}}
+    @media(max-width:430px){header{align-items:flex-start}.brand-lockup{gap:11px}.brand-logo{width:45px;height:45px;flex-basis:45px;border-radius:14px}.brand-logo svg{width:29px;height:29px}.brand-copy .eyebrow{font-size:.58rem}.stat-value{font-size:1.8rem}.icon-button{width:40px;height:40px;padding:0}}
+    /* Modern dashboard treatment */
+    header{position:relative;isolation:isolate;overflow:hidden;align-items:flex-start;padding:26px 28px;margin-bottom:24px;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:26px;background:linear-gradient(112deg,color-mix(in srgb,var(--accent) 12%,var(--panel)),var(--panel) 72%);box-shadow:var(--shadow)}
+    header:after{content:"";position:absolute;z-index:-1;right:11%;top:-125px;width:300px;height:300px;border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);border-radius:50%;box-shadow:0 0 0 28px color-mix(in srgb,var(--accent) 4%,transparent),0 0 0 58px color-mix(in srgb,var(--accent) 3%,transparent);pointer-events:none}
+    .header-actions{position:relative;z-index:1}
+    .brand-logo{width:62px;height:62px;flex-basis:62px;border-radius:20px}
+    .brand-logo svg{width:39px;height:39px}
+    .stats{gap:16px;margin-top:0}
+    .stat{min-height:138px;background:linear-gradient(155deg,var(--panel),color-mix(in srgb,var(--panel2) 42%,var(--panel)));}
+    .stat-value{font-variant-numeric:tabular-nums}
+    .forms .panel{min-height:280px;background:linear-gradient(165deg,var(--panel),color-mix(in srgb,var(--panel2) 24%,var(--panel)))}
+    .forms .panel-head{align-items:flex-start}
+    .forms .panel-head:before{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;margin-right:12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 15%,var(--panel));color:var(--accent);font-size:1.25rem;font-weight:700}
+    .forms article:first-child .panel-head:before{content:"+"}
+    .forms article:nth-child(2) .panel-head:before{content:"↗";font-size:1.05rem}
+    .forms .panel-head>div{flex:1}
+    .panel:not(.table-panel){border-color:color-mix(in srgb,var(--line) 78%,transparent)}
+    input,.select{transition:border-color .15s ease,box-shadow .15s ease,background .15s ease}
+    input:hover,.select:hover{border-color:color-mix(in srgb,var(--accent) 48%,var(--line))}
+    .primary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 92%,white),var(--accent));}
+    .table-panel{border-radius:20px}
+    .table-toolbar{background:linear-gradient(100deg,color-mix(in srgb,var(--accent) 6%,var(--panel)),var(--panel))}
+    .table-wrap{scrollbar-color:var(--line) transparent;scrollbar-width:thin}
+    footer{padding:12px 0 0}
+    @media(max-width:760px){header{padding:22px;border-radius:22px}.stats{margin-top:0}.forms .panel{min-height:0}}
+    @media(max-width:430px){header{padding:18px;border-radius:19px}.brand-logo{width:45px;height:45px;flex-basis:45px}.brand-logo svg{width:29px;height:29px}.stats{gap:10px}.stat{min-height:124px;padding:16px}.forms .panel-head:before{width:34px;height:34px;flex-basis:34px;margin-right:9px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+<main class="shell">
+  <header>
+    <div class="brand-copy"><div class="brand-lockup"><div class="brand-logo" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 12.5c6.8-2 12.4-.7 17 3.2v22c-4.6-3.9-10.2-5.2-17-3.2v-22Z" fill="white" fill-opacity=".96"/><path d="M41 12.5c-6.8-2-12.4-.7-17 3.2v22c4.6-3.9 10.2-5.2 17-3.2v-22Z" fill="white" fill-opacity=".72"/><path d="M12 19.5c3.1-.4 5.8.1 8 1.4M12 25c3.1-.4 5.8.1 8 1.4M36 19.5c-3.1-.4-5.8.1-8 1.4M36 25c-3.1-.4-5.8.1-8 1.4" stroke="#08785f" stroke-width="1.8" stroke-linecap="round"/><path d="m34.5 5 1.2 3.3L39 9.5l-3.3 1.2-1.2 3.3-1.2-3.3L30 9.5l3.3-1.2L34.5 5Z" fill="#D9FFF2"/></svg></div><div><p class="eyebrow">IIIT Bhopal · Library circulation desk</p><h1>Library tracker</h1></div></div><p class="subtitle">A clear view of the collection and every checkout.</p><div class="student-credit" aria-label="Student project information"><span>Student <strong>Rahul Rathor</strong></span><span>Scholar No. <strong>26U020100</strong></span><span><strong>CSE-1003</strong></span></div><div id="connection" class="status">Connecting to library server…</div><div id="modeNote" class="status" hidden></div></div>
+    <div class="header-actions"><button class="icon-button" id="themeToggle" type="button" aria-label="Change color theme" title="Change color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div>
+  </header>
+  <section class="stats" aria-label="Library summary">
+    <article class="stat"><span class="stat-label">Book titles</span><strong id="statTitles" class="stat-value">—</strong><span class="stat-note">Unique catalog entries</span></article>
+    <article class="stat"><span class="stat-label">Available copies</span><strong id="statCopies" class="stat-value">—</strong><span class="stat-note">Ready to check out</span></article>
+    <article class="stat"><span class="stat-label">Active issues</span><strong id="statActive" class="stat-value">—</strong><span class="stat-note">Currently with students</span></article>
+    <article class="stat"><span class="stat-label">Overdue</span><strong id="statOverdue" class="stat-value">—</strong><span class="stat-note">Past their due date</span></article>
+  </section>
+  <section class="forms" aria-label="Library actions">
+    <article class="panel"><div class="panel-head"><div><h2>Add a book</h2><p class="hint">Add a title to the library catalog.</p></div></div>
+      <form id="bookForm"><div class="fields">
+        <div class="field"><label for="bookId">Book ID</label><input id="bookId" name="book_id" required maxlength="40" placeholder="e.g. CS-101"></div>
+        <div class="field"><label for="isbn">ISBN</label><input id="isbn" name="isbn" required maxlength="30" placeholder="e.g. 978-…"></div>
+        <div class="field"><label for="title">Title</label><input id="title" name="title" required maxlength="150" placeholder="Book title"></div>
+        <div class="field"><label for="author">Author</label><input id="author" name="author" required maxlength="100" placeholder="Author name"></div>
+        <div class="field"><label for="totalCopies">Total copies</label><input id="totalCopies" name="total_copies" type="number" min="1" step="1" value="1" required></div>
+      </div><div class="form-actions"><button class="primary" type="submit">Add book</button><span id="bookMessage" class="message" role="status"></span></div></form>
+    </article>
+    <article class="panel"><div class="panel-head"><div><h2>Issue a book</h2><p class="hint">The due date is set to 14 days from today.</p></div></div>
+      <form id="issueForm"><div class="fields">
+        <div class="field"><label for="studentName">Student name</label><input id="studentName" name="student_name" required maxlength="100" placeholder="Full name"></div>
+        <div class="field"><label for="scholarNo">Scholar number</label><input id="scholarNo" name="scholar_no" required minlength="9" maxlength="9" pattern="[A-Za-z0-9]{9}" title="Enter exactly 9 letters or digits" placeholder="9 characters"></div>
+        <div class="field wide"><label for="issueBookId">Book</label><input id="issueBookId" name="book_id" required list="bookOptions" placeholder="Choose a book ID"><datalist id="bookOptions"></datalist></div>
+      </div><div class="form-actions"><button class="primary" type="submit">Issue book</button><span id="issueMessage" class="message" role="status"></span></div></form>
+    </article>
+  </section>
+  <section class="panel" style="margin-bottom:18px" aria-label="Book inventory">
+    <div class="panel-head"><div><h2>Book inventory</h2><p id="inventoryCount" class="hint">Catalog titles and copy counts</p></div></div>
+    <div class="table-wrap"><table style="min-width:650px"><thead><tr><th>Book ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Copies</th><th>Available</th></tr></thead><tbody id="booksBody"></tbody></table><div id="booksEmpty" class="empty" hidden>No books match your search.</div></div>
+  </section>
+  <section class="panel table-panel" aria-label="Issue records">
+    <div class="table-toolbar"><div class="toolbar-title"><h2>Issue records</h2><p id="recordCount" class="hint">Loading records…</p></div>
+      <div class="toolbar-controls"><input id="search" class="search" type="search" placeholder="Search title, author or ISBN" aria-label="Search books"><select id="recordView" class="select" aria-label="Record view"><option value="active">Active issues</option><option value="all">All history</option></select><label style="display:flex;gap:6px;align-items:center;white-space:nowrap"><input id="overdueOnly" type="checkbox" style="width:auto"> Overdue only</label><button id="exportButton" class="quiet-button" type="button">Export CSV</button></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Book</th><th>Issue date</th><th>Due date</th><th>Status / fine</th><th>Action</th></tr></thead><tbody id="recordsBody"></tbody></table><div id="emptyState" class="empty" hidden></div></div>
+    <div class="table-foot">Late returns are calculated at ₹5 per day. Search filters the catalog and the displayed records.</div>
+  </section>
+  <footer>Library Book Issue / Return Tracker · Student project · <a href="https://www.iiitbhopal.ac.in/" target="_blank" rel="noopener noreferrer">IIIT Bhopal website</a> · <a href="https://anti-proxy-attendance.vercel.app/" target="_blank" rel="noopener noreferrer">Attendance project</a></footer>
+</main>
+<script>
+  const API = 'http://localhost:8080';
+  const $ = (id) => document.getElementById(id);
+  let books = [], catalogMatches = [], records = [], prototypeMode = false;
+  const PROTO_BOOKS = 'library-prototype-books-v1', PROTO_RECORDS = 'library-prototype-records-v1';
+  const dateString = (date) => { const d=new Date(date.getTime()-date.getTimezoneOffset()*60000); return d.toISOString().slice(0,10); };
+  function prototypeData(){
+    let savedBooks=localStorage.getItem(PROTO_BOOKS), savedRecords=localStorage.getItem(PROTO_RECORDS);
+    if(!savedBooks){
+      const issue=new Date(); issue.setDate(issue.getDate()-7); const due=new Date(issue); due.setDate(due.getDate()+14);
+      const sampleBooks=[
+        {book_id:'CS-101',title:'The C++ Programming Language',author:'Bjarne Stroustrup',isbn:'9780321563842',total_copies:4,available_copies:3},
+        {book_id:'CS-205',title:'Data Structures and Algorithms',author:'Alfred V. Aho',isbn:'9780201000238',total_copies:3,available_copies:3},
+        {book_id:'GEN-014',title:'The Design of Everyday Things',author:'Don Norman',isbn:'9780465050659',total_copies:2,available_copies:2}
+      ];
+      const sampleRecords=[{record_id:1,student_name:'Aarav Sharma',scholar_no:'CS2025001',book_id:'CS-101',title:sampleBooks[0].title,issue_date:dateString(issue),due_date:dateString(due),return_date:null,fine:0,overdue:false}];
+      localStorage.setItem(PROTO_BOOKS,JSON.stringify(sampleBooks));localStorage.setItem(PROTO_RECORDS,JSON.stringify(sampleRecords));savedBooks=JSON.stringify(sampleBooks);savedRecords=JSON.stringify(sampleRecords);
+    }
+    return {books:JSON.parse(savedBooks),records:JSON.parse(savedRecords||'[]')};
+  }
+  function prototypeApi(path, options={}){
+    const data=prototypeData(), method=options.method||'GET', payload=options.body?JSON.parse(options.body):{};
+    const fail=(message)=>{throw new Error(message);};
+    if(path.startsWith('/books')){const q=new URL('http://local'+path).searchParams.get('q')||'';return Promise.resolve(data.books.filter(b=>[b.title,b.author,b.isbn].join(' ').toLowerCase().includes(q.toLowerCase())));}
+    if(path.startsWith('/records')){const active=new URL('http://local'+path).searchParams.get('active')==='1';return Promise.resolve(data.records.filter(r=>!active||!r.return_date).map(r=>({...r,overdue:!r.return_date&&r.due_date<dateString(new Date())})));}
+    if(path==='/add-book'&&method==='POST'){
+      if(data.books.some(b=>b.book_id===payload.book_id||b.isbn===payload.isbn))fail('A book with this ID or ISBN already exists.');
+      const count=Number(payload.total_copies);if(!count||count<1)fail('Copy count must be at least 1.');
+      data.books.push({...payload,total_copies:count,available_copies:count});localStorage.setItem(PROTO_BOOKS,JSON.stringify(data.books));return Promise.resolve({message:'Book added to this browser prototype.'});
+    }
+    if(path==='/issue'&&method==='POST'){
+      if(!/^[A-Za-z0-9]{9}$/.test(payload.scholar_no||''))fail('Scholar number must contain exactly 9 letters or digits.');
+      const book=data.books.find(b=>b.book_id===payload.book_id);if(!book)fail('Book ID was not found.');if(book.available_copies<1)fail('No copies are currently available.');
+      if(data.records.some(r=>r.scholar_no===payload.scholar_no&&r.book_id===payload.book_id&&!r.return_date))fail('This student already has this book issued.');
+      const today=new Date(),due=new Date();due.setDate(due.getDate()+14);book.available_copies--;
+      data.records.push({record_id:Math.max(0,...data.records.map(r=>Number(r.record_id)))+1,student_name:payload.student_name,scholar_no:payload.scholar_no,book_id:book.book_id,title:book.title,issue_date:dateString(today),due_date:dateString(due),return_date:null,fine:0,overdue:false});
+      localStorage.setItem(PROTO_BOOKS,JSON.stringify(data.books));localStorage.setItem(PROTO_RECORDS,JSON.stringify(data.records));return Promise.resolve({message:`Book issued. Due ${dateString(due)} (prototype mode).`});
+    }
+    if(path==='/return'&&method==='POST'){
+      const record=data.records.find(r=>r.record_id===Number(payload.record_id)&&!r.return_date);if(!record)fail('Active issue record was not found (it may already be returned).');
+      const today=dateString(new Date()),lateDays=Math.max(0,Math.floor((Date.parse(today)-Date.parse(record.due_date))/86400000));record.return_date=today;record.fine=lateDays*5;
+      const book=data.books.find(b=>b.book_id===record.book_id);if(book)book.available_copies++;
+      localStorage.setItem(PROTO_BOOKS,JSON.stringify(data.books));localStorage.setItem(PROTO_RECORDS,JSON.stringify(data.records));return Promise.resolve({message:`Book returned. Fine: ₹${record.fine} (prototype mode).`});
+    }
+    return Promise.reject(new Error('This action is not available in prototype mode.'));
+  }
+  const state = { theme: localStorage.getItem('library-theme') || 'system' };
+  function applyTheme(){ if(state.theme==='system') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme=state.theme; }
+  applyTheme();
+  function setThemeButton(){ const label=state.theme==='system'?'System':state.theme==='dark'?'Dark':'Light';const icons={light:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>',dark:'<path d="M20.8 14A8.7 8.7 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>',system:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/>'};$('themeToggle').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[state.theme]}</svg>`;$('themeToggle').setAttribute('aria-label',`Color theme: ${label}. Click to change.`);$('themeToggle').title=`Theme: ${label}`; }
+  setThemeButton();
+  $('themeToggle').addEventListener('click', () => { state.theme=state.theme==='system'?'light':state.theme==='light'?'dark':'system';applyTheme();localStorage.setItem('library-theme',state.theme);setThemeButton(); });
+
+  async function api(path, options={}) {
+    if(prototypeMode)return prototypeApi(path,options);
+    let response;
+    try{response=await fetch(API+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{})}});}
+    catch(_){prototypeMode=true;updateMode();return prototypeApi(path,options);}
+    let data = {}; try { data = await response.json(); } catch (_) {}
+    if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+    return data;
+  }
+  function updateMode(){ $('connection').textContent=prototypeMode?'Server unavailable · Prototype mode is active':'Connected to library server';$('connection').classList.toggle('offline',prototypeMode);$('modeNote').hidden=!prototypeMode;$('modeNote').textContent=prototypeMode?'Prototype data is saved in this browser only; reload after starting the server to reconnect. It does not sync to library.db.':''; }
+  function setMessage(id, text, error=false){ const el=$(id); el.textContent=text; el.classList.toggle('error',error); }
+  function td(text, secondary='') { const cell=document.createElement('td'); cell.textContent=text; if(secondary){const sub=document.createElement('span');sub.className='subcell';sub.textContent=secondary;cell.append(sub);} return cell; }
+  function renderRecords(){
+    const body=$('recordsBody'); body.replaceChildren();
+    const q=$('search').value.trim().toLocaleLowerCase();
+    const knownBooks=new Map(books.map(b=>[b.book_id,b]));
+    let shown=records.filter(r=>{
+      const b=knownBooks.get(r.book_id); const searchable=[r.student_name,r.scholar_no,r.title,r.book_id,b?.author,b?.isbn].join(' ').toLocaleLowerCase();
+      return (!q || searchable.includes(q)) && (!$('overdueOnly').checked || r.overdue);
+    });
+    $('recordCount').textContent=`${shown.length} ${shown.length===1?'record':'records'} shown`;
+    $('emptyState').hidden=shown.length>0; $('emptyState').textContent=$('overdueOnly').checked?'No overdue records match this view.':'No records match this view yet.';
+    for(const r of shown){
+      const tr=document.createElement('tr');
+      tr.append(td(r.student_name,r.scholar_no)); tr.append(td(r.title,r.book_id)); tr.append(td(r.issue_date)); tr.append(td(r.due_date));
+      const status=document.createElement('td'); const badge=document.createElement('span'); badge.className='badge '+(r.return_date?'':'active'); badge.textContent=r.return_date?'Returned':(r.overdue?'Overdue':'Active'); status.append(badge);
+      if(r.return_date){const fine=document.createElement('span');fine.className='subcell';fine.textContent=`Fine: ₹${Number(r.fine).toFixed(2)}`;status.append(fine);} else if(r.overdue){const fine=document.createElement('span');fine.className='subcell';fine.textContent='Fine accrues until return';status.append(fine);} tr.append(status);
+      const action=document.createElement('td'); if(!r.return_date){const btn=document.createElement('button');btn.type='button';btn.className='return-button';btn.textContent='Return';btn.addEventListener('click',()=>returnBook(r.record_id,btn));action.append(btn);} else action.textContent=`Returned ${r.return_date}`; tr.append(action); body.append(tr);
+    }
+  }
+  function renderBooks(){
+    const q=$('search').value.trim();
+    const filtered=catalogMatches;
+    const body=$('booksBody'); body.replaceChildren(); $('booksEmpty').hidden=filtered.length>0;
+    $('inventoryCount').textContent=`${filtered.length} ${filtered.length===1?'title':'titles'} in catalog`;
+    for(const b of filtered){const tr=document.createElement('tr');tr.append(td(b.book_id),td(b.title),td(b.author),td(b.isbn),td(String(b.total_copies)),td(String(b.available_copies)));body.append(tr);}
+    const list=$('bookOptions'); list.replaceChildren();
+    for(const b of filtered){const opt=document.createElement('option');opt.value=b.book_id;opt.label=`${b.title} — ${b.author} (${b.available_copies} available)`;list.append(opt);}
+    $('statTitles').textContent=books.length; $('statCopies').textContent=books.reduce((sum,b)=>sum+Number(b.available_copies),0);
+  }
+  function renderSummary(){const active=records.filter(r=>!r.return_date);$('statActive').textContent=active.length;$('statOverdue').textContent=active.filter(r=>r.overdue).length;}
+  async function refresh(){
+    try{
+      const [matches,allBooks,newRecords]=await Promise.all([api('/books?q='+encodeURIComponent($('search').value.trim())),api('/books'),api('/records'+($('recordView').value==='active'?'?active=1':''))]);
+      catalogMatches=matches; books=allBooks;
+      records=newRecords; updateMode();renderBooks();renderSummary();renderRecords();
+    }catch(error){updateMode();$('recordCount').textContent='Could not load records';$('emptyState').hidden=false;$('emptyState').textContent=error.message;}
+  }
+  async function returnBook(recordId,button){button.disabled=true;try{const result=await api('/return',{method:'POST',body:JSON.stringify({record_id:recordId})});setMessage('issueMessage',result.message);await refresh();}catch(error){setMessage('issueMessage',error.message,true);button.disabled=false;}}
+  $('bookForm').addEventListener('submit',async event=>{event.preventDefault();const f=new FormData(event.currentTarget);const payload=Object.fromEntries(f.entries());payload.total_copies=Number(payload.total_copies);try{const result=await api('/add-book',{method:'POST',body:JSON.stringify(payload)});setMessage('bookMessage',result.message);event.currentTarget.reset();$('totalCopies').value=1;await refresh();}catch(error){setMessage('bookMessage',error.message,true);}});
+  $('issueForm').addEventListener('submit',async event=>{event.preventDefault();const payload=Object.fromEntries(new FormData(event.currentTarget).entries());try{const result=await api('/issue',{method:'POST',body:JSON.stringify(payload)});setMessage('issueMessage',result.message);event.currentTarget.reset();await refresh();}catch(error){setMessage('issueMessage',error.message,true);}});
+  let searchTimer; $('search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(refresh,180);});
+  $('recordView').addEventListener('change',refresh);$('overdueOnly').addEventListener('change',renderRecords);
+  function csvCell(value){const s=String(value??'');return '"'+s.replaceAll('"','""')+'"';}
+  $('exportButton').addEventListener('click',()=>{
+    const q=$('search').value.trim().toLocaleLowerCase();const visible=records.filter(r=>{const b=books.find(x=>x.book_id===r.book_id);return (!q||[r.student_name,r.scholar_no,r.title,r.book_id,b?.author,b?.isbn].join(' ').toLocaleLowerCase().includes(q))&&(!$('overdueOnly').checked||r.overdue);});
+    const rows=[['Record ID','Student','Scholar No','Book ID','Title','Issue Date','Due Date','Return Date','Fine (INR)','Status'],...visible.map(r=>[r.record_id,r.student_name,r.scholar_no,r.book_id,r.title,r.issue_date,r.due_date,r.return_date||'',Number(r.fine).toFixed(2),r.return_date?'Returned':r.overdue?'Overdue':'Active'])];
+    const blob=new Blob(['\ufeff'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='library-issue-records.csv';a.click();URL.revokeObjectURL(url);
+  });
+  refresh(); setInterval(refresh,30000);
+</script>
+</body>
+</html>
